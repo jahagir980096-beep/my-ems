@@ -240,7 +240,7 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
           <button
             type="button"
             onClick={() => setMode('list')}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700"
+            className="inline-flex items-center gap-1 rounded-lg border border-pink-300/70 bg-white px-3 py-1.5 text-sm text-pink-900"
           >
             <ArrowLeft className="h-4 w-4" />
             {t('backToList')}
@@ -248,15 +248,15 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
+            className="inline-flex items-center gap-1.5 rounded-lg pink-btn px-4 py-2 text-sm font-semibold text-white hover:brightness-105"
           >
             <Printer className="h-4 w-4" />
             {t('printIdCard')}
           </button>
         </div>
 
-        <div className="mx-auto w-[340px] overflow-hidden rounded-xl border-2 border-emerald-700 bg-white shadow-md">
-          <div className="bg-emerald-700 px-4 py-3 text-center text-white">
+        <div className="mx-auto w-[340px] overflow-hidden rounded-xl border-2 border-pink-600 glass-strong shadow-lg">
+          <div className="pink-btn px-4 py-3 text-center text-white">
             <div className="text-sm font-bold">{institution?.name}</div>
             <div className="text-[11px] opacity-90">
               {institution?.address}, {institution?.district}
@@ -268,7 +268,7 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
 
           <div className="p-4">
             <div className="flex items-start gap-3">
-              <div className="flex h-24 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-300 bg-slate-100 text-xs text-slate-400">
+              <div className="flex h-24 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-pink-300/70 bg-pink-50/70 text-xs text-pink-500/80">
                 {student.photoDataUrl ? (
                   <img
                     src={student.photoDataUrl}
@@ -280,16 +280,16 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
                 )}
               </div>
               <div className="min-w-0 space-y-1 text-xs">
-                <div className="text-sm font-bold text-slate-900">{student.fullName}</div>
+                <div className="text-sm font-bold text-pink-950">{student.fullName}</div>
                 {student.nepaliName && (
-                  <div className="text-slate-600">{student.nepaliName}</div>
+                  <div className="text-pink-800/85">{student.nepaliName}</div>
                 )}
                 <div>
-                  <span className="text-slate-500">{t('admissionNumber')}: </span>
+                  <span className="text-pink-700/80">{t('admissionNumber')}: </span>
                   <span className="font-mono font-semibold">{student.admissionNumber}</span>
                 </div>
                 <div>
-                  <span className="text-slate-500">{t('class')}: </span>
+                  <span className="text-pink-700/80">{t('class')}: </span>
                   <span className="font-semibold">
                     {student.className}
                     {student.sectionName ? ` - ${student.sectionName}` : ''}
@@ -297,19 +297,19 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
                 </div>
                 {student.rollNumber && (
                   <div>
-                    <span className="text-slate-500">{t('rollNumber')}: </span>
+                    <span className="text-pink-700/80">{t('rollNumber')}: </span>
                     <span className="font-semibold">{student.rollNumber}</span>
                   </div>
                 )}
                 <div>
-                  <span className="text-slate-500">{t('phone')}: </span>
+                  <span className="text-pink-700/80">{t('phone')}: </span>
                   <span>{student.phone ?? '-'}</span>
                 </div>
               </div>
             </div>
 
-            <div className="mt-4 flex items-center justify-between border-t border-slate-200 pt-3">
-              <div className="text-[10px] text-slate-500">
+            <div className="mt-4 flex items-center justify-between border-t border-pink-200/70 pt-3">
+              <div className="text-[10px] text-pink-700/80">
                 <div>{t('academicYear')}: {student.academicYearName}</div>
                 <div>DOB: {student.dobBs ?? student.dobAd}</div>
               </div>
@@ -329,7 +329,7 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
           <button
             type="button"
             onClick={() => setMode('list')}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700"
+            className="inline-flex items-center gap-1 rounded-lg border border-pink-300/70 bg-white px-3 py-1.5 text-sm text-pink-900"
           >
             <ArrowLeft className="h-4 w-4" />
             {t('backToList')}
@@ -337,7 +337,7 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
           <button
             type="button"
             onClick={() => openIdCard(student.id)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-3.5 py-2 text-sm font-semibold text-white"
+            className="inline-flex items-center gap-1.5 rounded-lg pink-btn px-3.5 py-2 text-sm font-semibold text-white"
           >
             <IdCard className="h-4 w-4" />
             {t('idCard')}
@@ -350,15 +350,15 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
           </div>
         )}
         {msg && (
-          <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm text-emerald-700">
+          <div className="rounded-lg border border-pink-200 bg-pink-50/90 px-4 py-2 text-sm text-pink-700">
             {msg}
           </div>
         )}
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-2">
+          <div className="glass rounded-2xl p-5 shadow-sm lg:col-span-2">
             <div className="flex items-start gap-4">
-              <div className="flex h-24 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-100 text-xs text-slate-400">
+              <div className="flex h-24 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-pink-200/70 bg-pink-50/70 text-xs text-pink-500/80">
                 {student.photoDataUrl ? (
                   <img
                     src={student.photoDataUrl}
@@ -370,15 +370,15 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
                 )}
               </div>
               <div>
-                <h2 className="text-xl font-bold text-slate-900">{student.fullName}</h2>
-                <p className="text-sm text-slate-500">
+                <h2 className="text-xl font-bold text-pink-950">{student.fullName}</h2>
+                <p className="text-sm text-pink-700/80">
                   {[student.nepaliName, student.urduName].filter(Boolean).join(' • ')}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2 text-xs">
-                  <span className="rounded bg-slate-100 px-2 py-0.5 font-mono font-semibold">
+                  <span className="rounded bg-pink-50/70 px-2 py-0.5 font-mono font-semibold">
                     {student.admissionNumber}
                   </span>
-                  <span className="rounded bg-emerald-100 px-2 py-0.5 font-semibold text-emerald-800">
+                  <span className="rounded bg-pink-100/90 px-2 py-0.5 font-semibold text-pink-900">
                     {student.className}
                     {student.sectionName ? ` - ${student.sectionName}` : ''}
                   </span>
@@ -389,21 +389,21 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
               </div>
             </div>
 
-            <div className="mt-5 grid grid-cols-2 gap-3 border-t border-slate-100 pt-4 text-sm sm:grid-cols-3">
-              <div><span className="block text-xs text-slate-500">{t('dobAd')}</span>{student.dobAd}</div>
-              <div><span className="block text-xs text-slate-500">{t('dobBs')}</span>{student.dobBs ?? '-'}</div>
-              <div><span className="block text-xs text-slate-500">{t('gender')}</span>{student.gender}</div>
-              <div><span className="block text-xs text-slate-500">{t('bloodGroup')}</span>{student.bloodGroup ?? '-'}</div>
-              <div><span className="block text-xs text-slate-500">{t('phone')}</span>{student.phone ?? '-'}</div>
-              <div><span className="block text-xs text-slate-500">{t('address')}</span>{student.address}</div>
+            <div className="mt-5 grid grid-cols-2 gap-3 border-t border-pink-100/80 pt-4 text-sm sm:grid-cols-3">
+              <div><span className="block text-xs text-pink-700/80">{t('dobAd')}</span>{student.dobAd}</div>
+              <div><span className="block text-xs text-pink-700/80">{t('dobBs')}</span>{student.dobBs ?? '-'}</div>
+              <div><span className="block text-xs text-pink-700/80">{t('gender')}</span>{student.gender}</div>
+              <div><span className="block text-xs text-pink-700/80">{t('bloodGroup')}</span>{student.bloodGroup ?? '-'}</div>
+              <div><span className="block text-xs text-pink-700/80">{t('phone')}</span>{student.phone ?? '-'}</div>
+              <div><span className="block text-xs text-pink-700/80">{t('address')}</span>{student.address}</div>
             </div>
           </div>
 
           <form
             onSubmit={handleStatusUpdate}
-            className="space-y-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+            className="space-y-3 glass rounded-2xl p-5 shadow-sm"
           >
-            <h3 className="text-sm font-bold text-slate-900">{t('updateStatus')}</h3>
+            <h3 className="text-sm font-bold text-pink-950">{t('updateStatus')}</h3>
             <select
               value={statusUpdate.admissionStatus}
               onChange={(e) =>
@@ -412,7 +412,7 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
                   admissionStatus: e.target.value as StudentAdmissionStatus,
                 })
               }
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
             >
               <option value="active">active</option>
               <option value="transferred">transferred</option>
@@ -426,7 +426,7 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
               onChange={(e) =>
                 setStatusUpdate({ ...statusUpdate, classId: Number(e.target.value) })
               }
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
             >
               {classes.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -438,11 +438,11 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
               placeholder="Remarks"
               value={statusUpdate.remarks}
               onChange={(e) => setStatusUpdate({ ...statusUpdate, remarks: e.target.value })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
             />
             <button
               type="submit"
-              className="w-full rounded-lg bg-emerald-600 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
+              className="w-full rounded-lg pink-btn py-2 text-sm font-semibold text-white hover:pink-btn"
             >
               {t('save')}
             </button>
@@ -450,19 +450,19 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
         </div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="glass rounded-2xl p-5 shadow-sm">
             <div className="mb-3 flex items-center gap-2">
-              <Users className="h-4 w-4 text-emerald-700" />
-              <h3 className="text-sm font-bold text-slate-900">{t('guardianInfo')}</h3>
+              <Users className="h-4 w-4 text-pink-700" />
+              <h3 className="text-sm font-bold text-pink-950">{t('guardianInfo')}</h3>
             </div>
             <div className="space-y-2 text-sm">
               {guardians.map((g: any) => (
-                <div key={g.id} className="rounded-lg border border-slate-200 p-3">
+                <div key={g.id} className="rounded-lg border border-pink-200/70 p-3">
                   <div className="flex justify-between font-semibold">
                     <span>{g.fullName}</span>
-                    <span className="text-xs uppercase text-emerald-700">{g.relation}</span>
+                    <span className="text-xs uppercase text-pink-700">{g.relation}</span>
                   </div>
-                  <div className="mt-1 text-xs text-slate-600">
+                  <div className="mt-1 text-xs text-pink-800/85">
                     {t('phone')}: {g.phone} {g.occupation ? `• ${g.occupation}` : ''}
                   </div>
                 </div>
@@ -470,23 +470,23 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="glass rounded-2xl p-5 shadow-sm">
             <div className="mb-3 flex items-center gap-2">
               <History className="h-4 w-4 text-blue-700" />
-              <h3 className="text-sm font-bold text-slate-900">{t('enrollmentHistory')}</h3>
+              <h3 className="text-sm font-bold text-pink-950">{t('enrollmentHistory')}</h3>
             </div>
             <div className="space-y-2 text-xs">
               {history.map((h: any) => (
-                <div key={h.id} className="rounded-lg border border-slate-200 p-3">
-                  <div className="flex justify-between font-semibold text-slate-800">
+                <div key={h.id} className="rounded-lg border border-pink-200/70 p-3">
+                  <div className="flex justify-between font-semibold text-pink-950">
                     <span className="uppercase">{h.action}</span>
                     <span>{h.effectiveDate}</span>
                   </div>
-                  <div className="mt-0.5 text-slate-600">
+                  <div className="mt-0.5 text-pink-800/85">
                     {h.academicYearName} • {h.className}
                     {h.sectionName ? ` - ${h.sectionName}` : ''}
                   </div>
-                  {h.remarks && <div className="mt-0.5 text-slate-500">{h.remarks}</div>}
+                  {h.remarks && <div className="mt-0.5 text-pink-700/80">{h.remarks}</div>}
                 </div>
               ))}
             </div>
@@ -502,7 +502,7 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
         <button
           type="button"
           onClick={() => setMode('list')}
-          className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700"
+          className="inline-flex items-center gap-1 rounded-lg border border-pink-300/70 bg-white px-3 py-1.5 text-sm text-pink-900"
         >
           <ArrowLeft className="h-4 w-4" />
           {t('backToList')}
@@ -514,23 +514,23 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
           </div>
         )}
 
-        <form onSubmit={handleAdmit} className="space-y-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h3 className="text-lg font-bold text-slate-900">{t('studentAdmission')}</h3>
+        <form onSubmit={handleAdmit} className="space-y-6 glass rounded-2xl p-6 shadow-sm">
+          <h3 className="text-lg font-bold text-pink-950">{t('studentAdmission')}</h3>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-600">
+              <label className="mb-1 block text-xs font-semibold text-pink-800/85">
                 {t('admissionNumber')} ({t('autoGenerated')})
               </label>
               <input
                 value={form.admissionNumber}
                 onChange={(e) => setForm({ ...form, admissionNumber: e.target.value })}
                 placeholder="Leave blank to auto-generate"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-600">
+              <label className="mb-1 block text-xs font-semibold text-pink-800/85">
                 {t('academicYear')} *
               </label>
               <select
@@ -539,7 +539,7 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
                 onChange={(e) =>
                   setForm({ ...form, academicYearId: Number(e.target.value) })
                 }
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               >
                 {years.map((y) => (
                   <option key={y.id} value={y.id}>
@@ -549,7 +549,7 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-600">
+              <label className="mb-1 block text-xs font-semibold text-pink-800/85">
                 {t('admissionDateAd')} *
               </label>
               <input
@@ -557,11 +557,11 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
                 type="date"
                 value={form.admissionDateAd}
                 onChange={(e) => setForm({ ...form, admissionDateAd: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-600">
+              <label className="mb-1 block text-xs font-semibold text-pink-800/85">
                 {t('class')} *
               </label>
               <select
@@ -570,7 +570,7 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
                 onChange={(e) =>
                   setForm({ ...form, classId: Number(e.target.value), sectionId: '' })
                 }
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               >
                 <option value={0}>--</option>
                 {classes.map((c) => (
@@ -581,13 +581,13 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-600">
+              <label className="mb-1 block text-xs font-semibold text-pink-800/85">
                 {t('section')}
               </label>
               <select
                 value={form.sectionId}
                 onChange={(e) => setForm({ ...form, sectionId: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               >
                 <option value="">--</option>
                 {(selectedClassObj?.sections ?? []).map((s: any) => (
@@ -598,7 +598,7 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-600">
+              <label className="mb-1 block text-xs font-semibold text-pink-800/85">
                 {t('rollNumber')}
               </label>
               <input
@@ -606,55 +606,55 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
                 min={1}
                 value={form.rollNumber}
                 onChange={(e) => setForm({ ...form, rollNumber: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-600">
+              <label className="mb-1 block text-xs font-semibold text-pink-800/85">
                 {t('firstName')} *
               </label>
               <input
                 required
                 value={form.firstName}
                 onChange={(e) => setForm({ ...form, firstName: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-600">
+              <label className="mb-1 block text-xs font-semibold text-pink-800/85">
                 {t('lastName')} *
               </label>
               <input
                 required
                 value={form.lastName}
                 onChange={(e) => setForm({ ...form, lastName: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-600">
+              <label className="mb-1 block text-xs font-semibold text-pink-800/85">
                 {t('nepaliName')}
               </label>
               <input
                 value={form.nepaliName}
                 onChange={(e) => setForm({ ...form, nepaliName: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-600">
+              <label className="mb-1 block text-xs font-semibold text-pink-800/85">
                 {t('urduName')}
               </label>
               <input
                 dir="rtl"
                 value={form.urduName}
                 onChange={(e) => setForm({ ...form, urduName: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-600">
+              <label className="mb-1 block text-xs font-semibold text-pink-800/85">
                 {t('dobAd')} * ({adToBs(form.dobAd) ?? '-'} BS)
               </label>
               <input
@@ -662,17 +662,17 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
                 type="date"
                 value={form.dobAd}
                 onChange={(e) => setForm({ ...form, dobAd: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-600">
+              <label className="mb-1 block text-xs font-semibold text-pink-800/85">
                 {t('gender')} *
               </label>
               <select
                 value={form.gender}
                 onChange={(e) => setForm({ ...form, gender: e.target.value as Gender })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               >
                 <option value="male">{t('male')}</option>
                 <option value="female">{t('female')}</option>
@@ -680,59 +680,59 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
               </select>
             </div>
             <div className="md:col-span-2">
-              <label className="mb-1 block text-xs font-semibold text-slate-600">
+              <label className="mb-1 block text-xs font-semibold text-pink-800/85">
                 {t('address')} *
               </label>
               <input
                 required
                 value={form.address}
                 onChange={(e) => setForm({ ...form, address: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-600">
+              <label className="mb-1 block text-xs font-semibold text-pink-800/85">
                 {t('phone')}
               </label>
               <input
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-600">
+              <label className="mb-1 block text-xs font-semibold text-pink-800/85">
                 {t('bloodGroup')}
               </label>
               <input
                 placeholder="A+, O+, B+"
                 value={form.bloodGroup}
                 onChange={(e) => setForm({ ...form, bloodGroup: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-600">
+              <label className="mb-1 block text-xs font-semibold text-pink-800/85">
                 {t('photoUpload')}
               </label>
               <input
                 type="file"
                 accept="image/png,image/jpeg,image/webp"
                 onChange={handlePhotoChange}
-                className="w-full text-xs text-slate-600"
+                className="w-full text-xs text-pink-800/85"
               />
             </div>
           </div>
 
-          <div className="border-t border-slate-200 pt-4">
-            <h4 className="mb-3 text-sm font-bold text-slate-800">{t('guardianInfo')} *</h4>
+          <div className="border-t border-pink-200/70 pt-4">
+            <h4 className="mb-3 text-sm font-bold text-pink-950">{t('guardianInfo')} *</h4>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               <select
                 value={form.guardianRelation}
                 onChange={(e) =>
                   setForm({ ...form, guardianRelation: e.target.value as GuardianRelation })
                 }
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               >
                 <option value="father">{t('father')}</option>
                 <option value="mother">{t('mother')}</option>
@@ -743,14 +743,14 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
                 placeholder={`${t('fullName')} *`}
                 value={form.guardianName}
                 onChange={(e) => setForm({ ...form, guardianName: e.target.value })}
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               />
               <input
                 required
                 placeholder={`${t('phone')} *`}
                 value={form.guardianPhone}
                 onChange={(e) => setForm({ ...form, guardianPhone: e.target.value })}
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               />
               <input
                 placeholder={t('emergencyPhone')}
@@ -758,7 +758,7 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
                 onChange={(e) =>
                   setForm({ ...form, guardianEmergencyPhone: e.target.value })
                 }
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               />
               <input
                 placeholder={t('occupation')}
@@ -766,23 +766,23 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
                 onChange={(e) =>
                   setForm({ ...form, guardianOccupation: e.target.value })
                 }
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               />
             </div>
           </div>
 
-          <div className="flex justify-end gap-3 border-t border-slate-100 pt-4">
+          <div className="flex justify-end gap-3 border-t border-pink-100/80 pt-4">
             <button
               type="button"
               onClick={() => setMode('list')}
-              className="rounded-lg border border-slate-300 px-4 py-2 text-sm text-slate-700"
+              className="rounded-lg border border-pink-300/70 px-4 py-2 text-sm text-pink-900"
             >
               {t('cancel')}
             </button>
             <button
               type="submit"
               disabled={!classes.length || !years.length}
-              className="rounded-lg bg-emerald-700 px-6 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
+              className="rounded-lg pink-btn px-6 py-2 text-sm font-semibold text-white hover:brightness-105 disabled:opacity-50"
             >
               {t('save')}
             </button>
@@ -800,27 +800,27 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
         </div>
       )}
       {msg && (
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm text-emerald-700">
+        <div className="rounded-lg border border-pink-200 bg-pink-50/90 px-4 py-2 text-sm text-pink-700">
           {msg}
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 glass rounded-2xl p-4 shadow-sm">
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative">
-            <Search className="absolute start-2.5 top-2.5 h-4 w-4 text-slate-400" />
+            <Search className="absolute start-2.5 top-2.5 h-4 w-4 text-pink-500/80" />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && void loadStudents()}
               placeholder={`${t('search')}...`}
-              className="rounded-lg border border-slate-300 py-1.5 pe-3 ps-8 text-sm"
+              className="rounded-lg border border-pink-300/70 py-1.5 pe-3 ps-8 text-sm"
             />
           </div>
           <select
             value={filterClassId}
             onChange={(e) => setFilterClassId(e.target.value ? Number(e.target.value) : '')}
-            className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
+            className="rounded-lg border border-pink-300/70 px-3 py-1.5 text-sm"
           >
             <option value="">{t('class')}: All</option>
             {classes.map((c) => (
@@ -832,7 +832,7 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
           <button
             type="button"
             onClick={() => void loadStudents()}
-            className="rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
+            className="rounded-lg border border-pink-300/70 bg-white/60 px-3 py-1.5 text-sm font-medium text-pink-900 hover:bg-pink-100/70"
           >
             {t('filter')}
           </button>
@@ -841,20 +841,20 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
         <button
           type="button"
           onClick={() => setMode('admit')}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
+          className="inline-flex items-center gap-1.5 rounded-lg pink-btn px-4 py-2 text-sm font-semibold text-white hover:brightness-105"
         >
           <UserPlus className="h-4 w-4" />
           {t('studentAdmission')}
         </button>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <div className="mb-3 text-xs text-slate-500">
+      <div className="glass rounded-2xl p-5 shadow-sm">
+        <div className="mb-3 text-xs text-pink-700/80">
           Total: <strong>{total}</strong>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-start text-sm">
-            <thead className="border-b border-slate-200 text-xs text-slate-500">
+            <thead className="border-b border-pink-200/70 text-xs text-pink-700/80">
               <tr>
                 <th className="py-2 text-start">{t('admissionNumber')}</th>
                 <th className="py-2 text-start">{t('fullName')}</th>
@@ -864,30 +864,30 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
                 <th className="py-2 text-start">{t('actions')}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-pink-100/80">
               {!students.length ? (
                 <tr>
-                  <td colSpan={6} className="py-8 text-center text-slate-400">
+                  <td colSpan={6} className="py-8 text-center text-pink-500/80">
                     {t('noData')}
                   </td>
                 </tr>
               ) : (
                 students.map((s) => (
                   <tr key={s.id}>
-                    <td className="py-2.5 font-mono text-xs font-semibold text-slate-700">
+                    <td className="py-2.5 font-mono text-xs font-semibold text-pink-900">
                       {s.admissionNumber}
                     </td>
                     <td className="py-2.5">
-                      <div className="font-medium text-slate-900">{s.fullName}</div>
-                      {s.nepaliName && <div className="text-xs text-slate-500">{s.nepaliName}</div>}
+                      <div className="font-medium text-pink-950">{s.fullName}</div>
+                      {s.nepaliName && <div className="text-xs text-pink-700/80">{s.nepaliName}</div>}
                     </td>
-                    <td className="py-2.5 text-slate-700">
+                    <td className="py-2.5 text-pink-900">
                       {s.className}
                       {s.sectionName ? ` - ${s.sectionName}` : ''}
                     </td>
-                    <td className="py-2.5 text-xs text-slate-600">{s.gender}</td>
+                    <td className="py-2.5 text-xs text-pink-800/85">{s.gender}</td>
                     <td className="py-2.5">
-                      <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800">
+                      <span className="rounded-full bg-pink-100/90 px-2 py-0.5 text-xs font-semibold text-pink-900">
                         {s.admissionStatus}
                       </span>
                     </td>
@@ -896,7 +896,7 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
                         <button
                           type="button"
                           onClick={() => void openProfile(s.id)}
-                          className="inline-flex items-center gap-1 rounded border border-slate-300 px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                          className="inline-flex items-center gap-1 rounded border border-pink-300/70 px-2 py-1 text-xs font-medium text-pink-900 hover:bg-pink-50/70"
                         >
                           <Eye className="h-3.5 w-3.5" />
                           {t('studentProfile')}
@@ -904,7 +904,7 @@ export const StudentsView: React.FC<Props> = ({ t }) => {
                         <button
                           type="button"
                           onClick={() => void openIdCard(s.id)}
-                          className="inline-flex items-center gap-1 rounded border border-emerald-300 bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-800 hover:bg-emerald-100"
+                          className="inline-flex items-center gap-1 rounded border border-pink-300 bg-pink-50/90 px-2 py-1 text-xs font-medium text-pink-900 hover:bg-pink-100/90"
                         >
                           <IdCard className="h-3.5 w-3.5" />
                           {t('idCard')}
