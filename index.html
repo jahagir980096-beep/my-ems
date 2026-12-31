@@ -1,12 +1,17 @@
 <!doctype html>
-<html lang="ne" dir="ltr">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MY EMS — MY EDUCATION MANAGEMENT SYSTEM</title>
-  </head>
-  <body class="bg-slate-50 text-slate-900 antialiased">
-    <div id="root"></div>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: file:; font-src 'self' data:; connect-src 'self' https:;"
+    />
+    <title>MY EMS — Complete School &amp; Madrasa System</title>
     <script type="module" src="/src/renderer/main.tsx"></script>
+  </head>
+  <body class="antialiased m-0 p-0">
+    <div id="app" class="min-h-screen w-full"></div>
+    <script defer src="./my-ems-app.js"></script>
   </body>
 </html>
