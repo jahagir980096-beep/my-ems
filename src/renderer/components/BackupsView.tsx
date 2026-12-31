@@ -69,28 +69,28 @@ export const BackupsView: React.FC<Props> = ({ t }) => {
         </div>
       )}
       {msg && (
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm text-emerald-700">
+        <div className="rounded-lg border border-pink-200 bg-pink-50/90 px-4 py-2 text-sm text-pink-700">
           {msg}
         </div>
       )}
 
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="glass rounded-2xl p-5 shadow-sm">
         <div className="mb-3 flex items-center gap-2">
-          <Database className="h-5 w-5 text-emerald-700" />
-          <h3 className="text-base font-bold text-slate-900">{t('navBackups')}</h3>
+          <Database className="h-5 w-5 text-pink-700" />
+          <h3 className="text-base font-bold text-pink-950">{t('navBackups')}</h3>
         </div>
         <div className="flex flex-wrap gap-3">
           <input
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder={t('backupNotes')}
-            className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="flex-1 rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
           />
           <button
             type="button"
             disabled={busy}
             onClick={() => void handleCreate()}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg pink-btn px-4 py-2 text-sm font-semibold text-white hover:brightness-105 disabled:opacity-50"
           >
             <Plus className="h-4 w-4" />
             {t('createBackup')}
@@ -98,10 +98,10 @@ export const BackupsView: React.FC<Props> = ({ t }) => {
         </div>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="glass rounded-2xl p-5 shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-start text-sm">
-            <thead className="border-b border-slate-200 text-xs text-slate-500">
+            <thead className="border-b border-pink-200/70 text-xs text-pink-700/80">
               <tr>
                 <th className="py-2 text-start">Filename</th>
                 <th className="py-2 text-start">{t('backupType')}</th>
@@ -110,24 +110,24 @@ export const BackupsView: React.FC<Props> = ({ t }) => {
                 <th className="py-2 text-start">{t('actions')}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-pink-100/80">
               {!backups.length ? (
                 <tr>
-                  <td colSpan={5} className="py-6 text-center text-slate-400">
+                  <td colSpan={5} className="py-6 text-center text-pink-500/80">
                     {t('noData')}
                   </td>
                 </tr>
               ) : (
                 backups.map((b) => (
                   <tr key={b.id}>
-                    <td className="py-2 font-mono text-xs text-slate-800">{b.filename}</td>
+                    <td className="py-2 font-mono text-xs text-pink-950">{b.filename}</td>
                     <td className="py-2">
-                      <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium">
+                      <span className="rounded bg-pink-50/70 px-2 py-0.5 text-xs font-medium">
                         {b.backupType}
                       </span>
                     </td>
-                    <td className="py-2 text-xs text-slate-600">{formatBytes(b.sizeBytes)}</td>
-                    <td className="py-2 text-xs text-slate-500">
+                    <td className="py-2 text-xs text-pink-800/85">{formatBytes(b.sizeBytes)}</td>
+                    <td className="py-2 text-xs text-pink-700/80">
                       {new Date(b.createdAt).toLocaleString()}
                     </td>
                     <td className="py-2">
@@ -135,7 +135,7 @@ export const BackupsView: React.FC<Props> = ({ t }) => {
                         <button
                           type="button"
                           onClick={() => void handleVerify(b.id)}
-                          className="inline-flex items-center gap-1 rounded border border-emerald-300 bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-800"
+                          className="inline-flex items-center gap-1 rounded border border-pink-300 bg-pink-50/90 px-2 py-1 text-xs font-medium text-pink-900"
                         >
                           <ShieldCheck className="h-3.5 w-3.5" />
                           {t('verifyBackup')}
