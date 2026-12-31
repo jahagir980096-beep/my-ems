@@ -1,5 +1,5 @@
 export default {
-  content: ['./index.html', './src/renderer/**/*.{ts,tsx}'],
+  content: ['./index.html', './public/**/*.js', './src/renderer/**/*.{ts,tsx}'],
   theme: {
     extend: {
       fontFamily: {
