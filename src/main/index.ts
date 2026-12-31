@@ -130,7 +130,7 @@ function createWindow() {
     minWidth: 1024,
     minHeight: 680,
     title: 'MY EMS — MY EDUCATION MANAGEMENT SYSTEM',
-    backgroundColor: '#f8fafc',
+    backgroundColor: '#fff5f9',
     webPreferences: {
       preload: path.join(__dirname, '../preload/index.js'),
       contextIsolation: true,
