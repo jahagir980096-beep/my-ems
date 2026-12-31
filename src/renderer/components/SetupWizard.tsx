@@ -92,16 +92,16 @@ export const SetupWizard: React.FC<Props> = ({ lang, onChangeLang, t, onComplete
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 px-4 py-8">
+    <div className="min-h-screen bg-pink-50/70 px-4 py-8">
       <div className="mx-auto max-w-3xl">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-700 text-white shadow">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl pink-btn text-white shadow">
               <GraduationCap className="h-6 w-6" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-slate-900">{t('wizardTitle')}</h1>
-              <p className="text-sm text-slate-600">{t('wizardSubtitle')}</p>
+              <h1 className="text-xl font-bold text-pink-950">{t('wizardTitle')}</h1>
+              <p className="text-sm text-pink-800/85">{t('wizardSubtitle')}</p>
             </div>
           </div>
           <LanguageSwitcher value={lang} onChange={onChangeLang} />
@@ -120,14 +120,14 @@ export const SetupWizard: React.FC<Props> = ({ lang, onChangeLang, t, onComplete
               onClick={() => setStep(num)}
               className={`flex items-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium transition ${
                 step === num
-                  ? 'border-emerald-600 bg-emerald-50 text-emerald-800'
+                  ? 'border-pink-600 bg-pink-50/90 text-pink-900'
                   : step > num
-                    ? 'border-emerald-200 bg-white text-emerald-700'
-                    : 'border-slate-200 bg-white text-slate-500'
+                    ? 'border-pink-200 bg-white text-pink-700'
+                    : 'border-pink-200/70 bg-white text-pink-700/80'
               }`}
             >
               {step > num ? (
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                <CheckCircle2 className="h-4 w-4 text-pink-600" />
               ) : (
                 <Icon className="h-4 w-4" />
               )}
@@ -136,7 +136,7 @@ export const SetupWizard: React.FC<Props> = ({ lang, onChangeLang, t, onComplete
           ))}
         </div>
 
-        <form onSubmit={handleSubmit} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <form onSubmit={handleSubmit} className="glass rounded-2xl p-6 shadow-sm">
           {error && (
             <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
               {error}
@@ -146,7 +146,7 @@ export const SetupWizard: React.FC<Props> = ({ lang, onChangeLang, t, onComplete
           {step === 1 && (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="md:col-span-2">
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-pink-900">
                   {t('institutionType')} *
                 </label>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -163,8 +163,8 @@ export const SetupWizard: React.FC<Props> = ({ lang, onChangeLang, t, onComplete
                       onClick={() => setInstitution({ ...institution, type: opt.value })}
                       className={`rounded-lg border px-3 py-2.5 text-sm font-medium transition ${
                         institution.type === opt.value
-                          ? 'border-emerald-600 bg-emerald-600 text-white'
-                          : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                          ? 'border-pink-600 pink-btn text-white'
+                          : 'border-pink-300/70 bg-white text-pink-900 hover:bg-pink-50/70'
                       }`}
                     >
                       {opt.label}
@@ -174,49 +174,49 @@ export const SetupWizard: React.FC<Props> = ({ lang, onChangeLang, t, onComplete
               </div>
 
               <div className="md:col-span-2">
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-pink-900">
                   {t('institutionName')} *
                 </label>
                 <input
                   required
                   value={institution.name}
                   onChange={(e) => setInstitution({ ...institution, name: e.target.value })}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm focus:border-pink-500 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-pink-900">
                   {t('principalName')} *
                 </label>
                 <input
                   required
                   value={institution.principalName}
                   onChange={(e) => setInstitution({ ...institution, principalName: e.target.value })}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm focus:border-pink-500 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-pink-900">
                   {t('phone')} *
                 </label>
                 <input
                   required
                   value={institution.phone}
                   onChange={(e) => setInstitution({ ...institution, phone: e.target.value })}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm focus:border-pink-500 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-pink-900">
                   {t('province')} *
                 </label>
                 <select
                   value={institution.province}
                   onChange={(e) => setInstitution({ ...institution, province: e.target.value })}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm focus:border-pink-500 focus:outline-none"
                 >
                   {NEPAL_PROVINCES.map((p) => (
                     <option key={p} value={p}>
@@ -227,53 +227,53 @@ export const SetupWizard: React.FC<Props> = ({ lang, onChangeLang, t, onComplete
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-pink-900">
                   {t('district')} *
                 </label>
                 <input
                   required
                   value={institution.district}
                   onChange={(e) => setInstitution({ ...institution, district: e.target.value })}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm focus:border-pink-500 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-pink-900">
                   {t('municipality')}
                 </label>
                 <input
                   value={institution.municipality}
                   onChange={(e) => setInstitution({ ...institution, municipality: e.target.value })}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm focus:border-pink-500 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-pink-900">
                   {t('wardNumber')}
                 </label>
                 <input
                   value={institution.wardNumber}
                   onChange={(e) => setInstitution({ ...institution, wardNumber: e.target.value })}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm focus:border-pink-500 focus:outline-none"
                 />
               </div>
 
               <div className="md:col-span-2">
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-pink-900">
                   {t('address')} *
                 </label>
                 <input
                   required
                   value={institution.address}
                   onChange={(e) => setInstitution({ ...institution, address: e.target.value })}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm focus:border-pink-500 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-pink-900">
                   {t('registrationNumber')}
                 </label>
                 <input
@@ -281,18 +281,18 @@ export const SetupWizard: React.FC<Props> = ({ lang, onChangeLang, t, onComplete
                   onChange={(e) =>
                     setInstitution({ ...institution, registrationNumber: e.target.value })
                   }
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm focus:border-pink-500 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-pink-900">
                   {t('panVatNumber')}
                 </label>
                 <input
                   value={institution.panVatNumber}
                   onChange={(e) => setInstitution({ ...institution, panVatNumber: e.target.value })}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm focus:border-pink-500 focus:outline-none"
                 />
               </div>
             </div>
@@ -302,7 +302,7 @@ export const SetupWizard: React.FC<Props> = ({ lang, onChangeLang, t, onComplete
             <div className="space-y-4">
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div className="md:col-span-2">
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1 block text-xs font-semibold text-pink-900">
                     {t('academicYear')} *
                   </label>
                   <input
@@ -310,11 +310,11 @@ export const SetupWizard: React.FC<Props> = ({ lang, onChangeLang, t, onComplete
                     value={academicYear.name}
                     onChange={(e) => setAcademicYear({ ...academicYear, name: e.target.value })}
                     placeholder="e.g. 2083/2084"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                    className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm focus:border-pink-500 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1 block text-xs font-semibold text-pink-900">
                     {t('startDateAd')} *
                   </label>
                   <input
@@ -328,11 +328,11 @@ export const SetupWizard: React.FC<Props> = ({ lang, onChangeLang, t, onComplete
                         startDateBs: adToBs(e.target.value) ?? '',
                       })
                     }
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                    className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm focus:border-pink-500 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1 block text-xs font-semibold text-pink-900">
                     {t('endDateAd')} *
                   </label>
                   <input
@@ -346,11 +346,11 @@ export const SetupWizard: React.FC<Props> = ({ lang, onChangeLang, t, onComplete
                         endDateBs: adToBs(e.target.value) ?? '',
                       })
                     }
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                    className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm focus:border-pink-500 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1 block text-xs font-semibold text-pink-900">
                     Start Date (BS)
                   </label>
                   <input
@@ -358,11 +358,11 @@ export const SetupWizard: React.FC<Props> = ({ lang, onChangeLang, t, onComplete
                     onChange={(e) =>
                       setAcademicYear({ ...academicYear, startDateBs: e.target.value })
                     }
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                    className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm focus:border-pink-500 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1 block text-xs font-semibold text-pink-900">
                     End Date (BS)
                   </label>
                   <input
@@ -370,17 +370,17 @@ export const SetupWizard: React.FC<Props> = ({ lang, onChangeLang, t, onComplete
                     onChange={(e) =>
                       setAcademicYear({ ...academicYear, endDateBs: e.target.value })
                     }
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                    className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm focus:border-pink-500 focus:outline-none"
                   />
                 </div>
               </div>
 
-              <label className="flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900">
+              <label className="flex items-start gap-2 rounded-lg border border-pink-200 bg-pink-50/90 p-3 text-sm text-pink-950">
                 <input
                   type="checkbox"
                   checked={seedSubjectTemplates}
                   onChange={(e) => setSeedSubjectTemplates(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 rounded border-emerald-400 text-emerald-600"
+                  className="mt-0.5 h-4 w-4 rounded border-pink-400 text-pink-600"
                 />
                 <span>{t('seedTemplatesLabel')}</span>
               </label>
@@ -390,39 +390,39 @@ export const SetupWizard: React.FC<Props> = ({ lang, onChangeLang, t, onComplete
           {step === 3 && (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="md:col-span-2">
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-pink-900">
                   {t('fullName')} *
                 </label>
                 <input
                   required
                   value={admin.fullName}
                   onChange={(e) => setAdmin({ ...admin, fullName: e.target.value })}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm focus:border-pink-500 focus:outline-none"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-pink-900">
                   {t('username')} *
                 </label>
                 <input
                   required
                   value={admin.username}
                   onChange={(e) => setAdmin({ ...admin, username: e.target.value })}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm focus:border-pink-500 focus:outline-none"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-pink-900">
                   {t('phone')}
                 </label>
                 <input
                   value={admin.phone}
                   onChange={(e) => setAdmin({ ...admin, phone: e.target.value })}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm focus:border-pink-500 focus:outline-none"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-pink-900">
                   {t('password')} *
                 </label>
                 <input
@@ -431,11 +431,11 @@ export const SetupWizard: React.FC<Props> = ({ lang, onChangeLang, t, onComplete
                   minLength={6}
                   value={admin.password}
                   onChange={(e) => setAdmin({ ...admin, password: e.target.value })}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm focus:border-pink-500 focus:outline-none"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1 block text-xs font-semibold text-pink-900">
                   {t('confirm')} {t('password')} *
                 </label>
                 <input
@@ -444,18 +444,18 @@ export const SetupWizard: React.FC<Props> = ({ lang, onChangeLang, t, onComplete
                   minLength={6}
                   value={admin.confirmPassword}
                   onChange={(e) => setAdmin({ ...admin, confirmPassword: e.target.value })}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm focus:border-pink-500 focus:outline-none"
                 />
               </div>
             </div>
           )}
 
-          <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
+          <div className="mt-6 flex items-center justify-between border-t border-pink-100/80 pt-4">
             <button
               type="button"
               disabled={step === 1}
               onClick={() => setStep((s) => (s > 1 ? ((s - 1) as 1 | 2 | 3) : s))}
-              className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 disabled:opacity-40"
+              className="rounded-lg border border-pink-300/70 px-4 py-2 text-sm font-medium text-pink-900 disabled:opacity-40"
             >
               ← Back
             </button>
@@ -463,7 +463,7 @@ export const SetupWizard: React.FC<Props> = ({ lang, onChangeLang, t, onComplete
               <button
                 type="button"
                 onClick={() => setStep((s) => (s < 3 ? ((s + 1) as 1 | 2 | 3) : s))}
-                className="rounded-lg bg-emerald-600 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
+                className="rounded-lg pink-btn px-5 py-2 text-sm font-semibold text-white hover:pink-btn"
               >
                 Next →
               </button>
@@ -471,7 +471,7 @@ export const SetupWizard: React.FC<Props> = ({ lang, onChangeLang, t, onComplete
               <button
                 type="submit"
                 disabled={submitting}
-                className="rounded-lg bg-emerald-700 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
+                className="rounded-lg pink-btn px-5 py-2 text-sm font-semibold text-white hover:brightness-105 disabled:opacity-50"
               >
                 {submitting ? t('loading') : t('completeSetup')}
               </button>
