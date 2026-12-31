@@ -35,7 +35,7 @@ export class StorageConfigService {
   private readonly configPath: string;
 
   constructor(
-    private readonly userDataDir: string,
+    userDataDir: string,
     private readonly defaultDataDir: string,
   ) {
     this.configPath = path.join(userDataDir, 'storage-config.json');
