@@ -24,13 +24,13 @@ export const AuditLogsView: React.FC<Props> = ({ t }) => {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <FileSearch className="h-5 w-5 text-emerald-700" />
-          <h3 className="text-base font-bold text-slate-900">{t('navAudit')}</h3>
+          <FileSearch className="h-5 w-5 text-pink-700" />
+          <h3 className="text-base font-bold text-pink-950">{t('navAudit')}</h3>
         </div>
         <button
           type="button"
           onClick={() => void load()}
-          className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700"
+          className="inline-flex items-center gap-1 rounded-lg border border-pink-300/70 bg-white px-3 py-1.5 text-xs font-medium text-pink-900"
         >
           <RefreshCw className="h-3.5 w-3.5" />
           {t('refresh')}
@@ -43,10 +43,10 @@ export const AuditLogsView: React.FC<Props> = ({ t }) => {
         </div>
       )}
 
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="glass rounded-2xl p-5 shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-start text-xs">
-            <thead className="border-b border-slate-200 text-slate-500">
+            <thead className="border-b border-pink-200/70 text-pink-700/80">
               <tr>
                 <th className="py-2 text-start">Time</th>
                 <th className="py-2 text-start">User</th>
@@ -56,26 +56,26 @@ export const AuditLogsView: React.FC<Props> = ({ t }) => {
                 <th className="py-2 text-start">Details</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-pink-100/80">
               {!logs.length ? (
                 <tr>
-                  <td colSpan={6} className="py-6 text-center text-slate-400">
+                  <td colSpan={6} className="py-6 text-center text-pink-500/80">
                     {t('noData')}
                   </td>
                 </tr>
               ) : (
                 logs.map((l) => (
                   <tr key={l.id}>
-                    <td className="py-2 text-slate-500">
+                    <td className="py-2 text-pink-700/80">
                       {new Date(l.createdAt).toLocaleString()}
                     </td>
-                    <td className="py-2 font-medium text-slate-800">{l.username ?? '-'}</td>
-                    <td className="py-2 font-mono font-semibold text-emerald-700">{l.action}</td>
-                    <td className="py-2 text-slate-600">{l.module}</td>
-                    <td className="py-2 text-slate-600">
+                    <td className="py-2 font-medium text-pink-950">{l.username ?? '-'}</td>
+                    <td className="py-2 font-mono font-semibold text-pink-700">{l.action}</td>
+                    <td className="py-2 text-pink-800/85">{l.module}</td>
+                    <td className="py-2 text-pink-800/85">
                       {l.recordType ? `${l.recordType}#${l.recordId ?? ''}` : '-'}
                     </td>
-                    <td className="max-w-xs truncate py-2 font-mono text-[11px] text-slate-500">
+                    <td className="max-w-xs truncate py-2 font-mono text-[11px] text-pink-700/80">
                       {l.newValue ?? '-'}
                     </td>
                   </tr>
