@@ -106,16 +106,16 @@ export const AcademicView: React.FC<Props> = ({ t, institutionType }) => {
         </div>
       )}
       {msg && (
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm text-emerald-700">
+        <div className="rounded-lg border border-pink-200 bg-pink-50/90 px-4 py-2 text-sm text-pink-700">
           {msg}
         </div>
       )}
 
       {/* Academic Years */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="glass rounded-2xl p-5 shadow-sm">
         <div className="mb-4 flex items-center gap-2">
-          <Calendar className="h-5 w-5 text-emerald-700" />
-          <h3 className="text-base font-bold text-slate-900">{t('academicYear')}</h3>
+          <Calendar className="h-5 w-5 text-pink-700" />
+          <h3 className="text-base font-bold text-pink-950">{t('academicYear')}</h3>
         </div>
 
         <form onSubmit={handleCreateYear} className="mb-4 grid grid-cols-1 gap-3 md:grid-cols-5">
@@ -124,23 +124,23 @@ export const AcademicView: React.FC<Props> = ({ t, institutionType }) => {
             placeholder="e.g. 2084/2085"
             value={yearForm.name}
             onChange={(e) => setYearForm({ ...yearForm, name: e.target.value })}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
           />
           <input
             required
             type="date"
             value={yearForm.startDateAd}
             onChange={(e) => setYearForm({ ...yearForm, startDateAd: e.target.value })}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
           />
           <input
             required
             type="date"
             value={yearForm.endDateAd}
             onChange={(e) => setYearForm({ ...yearForm, endDateAd: e.target.value })}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
           />
-          <label className="flex items-center gap-2 text-xs text-slate-700">
+          <label className="flex items-center gap-2 text-xs text-pink-900">
             <input
               type="checkbox"
               checked={yearForm.isCurrent}
@@ -150,7 +150,7 @@ export const AcademicView: React.FC<Props> = ({ t, institutionType }) => {
           </label>
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-1 rounded-lg bg-emerald-600 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-700"
+            className="inline-flex items-center justify-center gap-1 rounded-lg pink-btn px-3 py-2 text-sm font-medium text-white hover:pink-btn"
           >
             <Plus className="h-4 w-4" />
             {t('addAcademicYear')}
@@ -159,7 +159,7 @@ export const AcademicView: React.FC<Props> = ({ t, institutionType }) => {
 
         <div className="overflow-x-auto">
           <table className="w-full text-start text-sm">
-            <thead className="border-b border-slate-200 text-xs text-slate-500">
+            <thead className="border-b border-pink-200/70 text-xs text-pink-700/80">
               <tr>
                 <th className="py-2 text-start">{t('academicYear')}</th>
                 <th className="py-2 text-start">{t('startDateAd')}</th>
@@ -168,22 +168,22 @@ export const AcademicView: React.FC<Props> = ({ t, institutionType }) => {
                 <th className="py-2 text-start">{t('status')}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-pink-100/80">
               {years.map((y) => (
                 <tr key={y.id}>
-                  <td className="py-2 font-semibold text-slate-800">{y.name}</td>
+                  <td className="py-2 font-semibold text-pink-950">{y.name}</td>
                   <td className="py-2">{y.startDateAd}</td>
                   <td className="py-2">{y.endDateAd}</td>
-                  <td className="py-2 text-xs text-slate-500">
+                  <td className="py-2 text-xs text-pink-700/80">
                     {y.startDateBs} → {y.endDateBs}
                   </td>
                   <td className="py-2">
                     {y.isCurrent ? (
-                      <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-700">
+                      <span className="rounded-full bg-pink-100/90 px-2 py-0.5 text-xs font-semibold text-pink-700">
                         {t('active')}
                       </span>
                     ) : (
-                      <span className="text-xs text-slate-500">{y.status}</span>
+                      <span className="text-xs text-pink-700/80">{y.status}</span>
                     )}
                   </td>
                 </tr>
@@ -195,10 +195,10 @@ export const AcademicView: React.FC<Props> = ({ t, institutionType }) => {
 
       {/* Dynamic Classes & Sections */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="glass rounded-2xl p-5 shadow-sm">
           <div className="mb-4 flex items-center gap-2">
-            <Layers className="h-5 w-5 text-emerald-700" />
-            <h3 className="text-base font-bold text-slate-900">{t('addClass')}</h3>
+            <Layers className="h-5 w-5 text-pink-700" />
+            <h3 className="text-base font-bold text-pink-950">{t('addClass')}</h3>
           </div>
           <form onSubmit={handleCreateClass} className="space-y-3">
             <input
@@ -206,20 +206,20 @@ export const AcademicView: React.FC<Props> = ({ t, institutionType }) => {
               placeholder={`${t('class')} (e.g. Grade 1 / Hifz 1)`}
               value={classForm.name}
               onChange={(e) => setClassForm({ ...classForm, name: e.target.value })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
             />
             <div className="grid grid-cols-2 gap-3">
               <input
                 placeholder={t('nepaliName')}
                 value={classForm.nameNe}
                 onChange={(e) => setClassForm({ ...classForm, nameNe: e.target.value })}
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               />
               <input
                 placeholder={t('urduName')}
                 value={classForm.nameUr}
                 onChange={(e) => setClassForm({ ...classForm, nameUr: e.target.value })}
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               />
             </div>
             <div className="grid grid-cols-3 gap-3">
@@ -228,7 +228,7 @@ export const AcademicView: React.FC<Props> = ({ t, institutionType }) => {
                 onChange={(e) =>
                   setClassForm({ ...classForm, track: e.target.value as SubjectTrack })
                 }
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               >
                 <option value="common">{t('trackCommon')}</option>
                 <option value="school">{t('trackSchool')}</option>
@@ -242,7 +242,7 @@ export const AcademicView: React.FC<Props> = ({ t, institutionType }) => {
                   setClassForm({ ...classForm, displayOrder: Number(e.target.value) })
                 }
                 placeholder="Order"
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               />
               <input
                 type="number"
@@ -252,12 +252,12 @@ export const AcademicView: React.FC<Props> = ({ t, institutionType }) => {
                   setClassForm({ ...classForm, capacity: Number(e.target.value) })
                 }
                 placeholder={t('capacity')}
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               />
             </div>
             <button
               type="submit"
-              className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700"
+              className="inline-flex items-center gap-1 rounded-lg pink-btn px-4 py-2 text-sm font-medium text-white hover:pink-btn"
             >
               <Plus className="h-4 w-4" />
               {t('addClass')}
@@ -265,10 +265,10 @@ export const AcademicView: React.FC<Props> = ({ t, institutionType }) => {
           </form>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="glass rounded-2xl p-5 shadow-sm">
           <div className="mb-4 flex items-center gap-2">
             <Layers className="h-5 w-5 text-blue-700" />
-            <h3 className="text-base font-bold text-slate-900">{t('addSection')}</h3>
+            <h3 className="text-base font-bold text-pink-950">{t('addSection')}</h3>
           </div>
           <form onSubmit={handleCreateSection} className="space-y-3">
             <select
@@ -277,7 +277,7 @@ export const AcademicView: React.FC<Props> = ({ t, institutionType }) => {
               onChange={(e) =>
                 setSectionForm({ ...sectionForm, classId: Number(e.target.value) })
               }
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
             >
               <option value={0}>-- {t('class')} --</option>
               {classes.map((c) => (
@@ -292,7 +292,7 @@ export const AcademicView: React.FC<Props> = ({ t, institutionType }) => {
                 placeholder="Section (e.g. A)"
                 value={sectionForm.name}
                 onChange={(e) => setSectionForm({ ...sectionForm, name: e.target.value })}
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               />
               <input
                 placeholder={t('roomNumber')}
@@ -300,7 +300,7 @@ export const AcademicView: React.FC<Props> = ({ t, institutionType }) => {
                 onChange={(e) =>
                   setSectionForm({ ...sectionForm, roomNumber: e.target.value })
                 }
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               />
               <input
                 type="number"
@@ -310,7 +310,7 @@ export const AcademicView: React.FC<Props> = ({ t, institutionType }) => {
                   setSectionForm({ ...sectionForm, capacity: Number(e.target.value) })
                 }
                 placeholder={t('capacity')}
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="rounded-lg border border-pink-300/70 px-3 py-2 text-sm"
               />
             </div>
             <button
@@ -326,24 +326,24 @@ export const AcademicView: React.FC<Props> = ({ t, institutionType }) => {
       </div>
 
       {/* List of Classes and Sections */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h3 className="mb-3 text-base font-bold text-slate-900">
+      <div className="glass rounded-2xl p-5 shadow-sm">
+        <h3 className="mb-3 text-base font-bold text-pink-950">
           {t('class')} & {t('section')}
         </h3>
         {!classes.length ? (
-          <p className="py-6 text-center text-sm text-slate-400">{t('noData')}</p>
+          <p className="py-6 text-center text-sm text-pink-500/80">{t('noData')}</p>
         ) : (
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
             {classes.map((cls) => (
-              <div key={cls.id} className="rounded-lg border border-slate-200 p-4">
+              <div key={cls.id} className="rounded-lg border border-pink-200/70 p-4">
                 <div className="flex items-center justify-between">
-                  <div className="font-bold text-slate-900">{cls.name}</div>
-                  <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+                  <div className="font-bold text-pink-950">{cls.name}</div>
+                  <span className="rounded bg-pink-50/70 px-2 py-0.5 text-xs font-medium text-pink-800/85">
                     {cls.track}
                   </span>
                 </div>
                 {(cls.nameNe || cls.nameUr) && (
-                  <p className="mt-0.5 text-xs text-slate-500">
+                  <p className="mt-0.5 text-xs text-pink-700/80">
                     {[cls.nameNe, cls.nameUr].filter(Boolean).join(' • ')}
                   </p>
                 )}
@@ -352,14 +352,14 @@ export const AcademicView: React.FC<Props> = ({ t, institutionType }) => {
                     cls.sections.map((sec: any) => (
                       <span
                         key={sec.id}
-                        className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 border border-emerald-200"
+                        className="rounded-full bg-pink-50/90 px-2.5 py-0.5 text-xs font-medium text-pink-700 border border-pink-200"
                       >
                         {sec.name}
                         {sec.roomNumber ? ` (${sec.roomNumber})` : ''}
                       </span>
                     ))
                   ) : (
-                    <span className="text-xs text-slate-400">{t('noData')}</span>
+                    <span className="text-xs text-pink-500/80">{t('noData')}</span>
                   )}
                 </div>
               </div>
