@@ -1,4 +1,4 @@
-const APP_VERSION = '1.0.1';
+const APP_VERSION = '1.0.28';
     const DEV_NAME = 'जाहागिर (Jahagir)';
     const DEV_CODE = '+977 9800961009';
     const DEVICE_ID = 'EMS-DEV-9800-9610-0001';
