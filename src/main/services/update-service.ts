@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { computeSha256 } from './security.js';
 
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.0.1';
 export const DEVELOPER_NAME = 'जाहागिर (Jahagir)';
 export const DEVELOPER_CODE = '+977 9800961009';
 

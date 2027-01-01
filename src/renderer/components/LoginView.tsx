@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { GraduationCap, Lock, User, Sparkles } from 'lucide-react';
+import { Lock, User, Sparkles } from 'lucide-react';
 import type { Language } from '@shared/types';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
@@ -46,9 +46,11 @@ export const LoginView: React.FC<Props> = ({ lang, onChangeLang, t, onLogin }) =
 
       <div className="glass-strong relative z-10 w-full max-w-md rounded-3xl p-8">
         <div className="mb-6 flex flex-col items-center text-center">
-          <div className="pink-btn mb-4 flex h-16 w-16 items-center justify-center rounded-2xl">
-            <GraduationCap className="h-9 w-9" />
-          </div>
+          <img
+            src="./my-ems-logo.png"
+            alt="MY EMS"
+            className="mb-4 h-24 w-24 rounded-full bg-white object-contain p-1 shadow-lg border-2 border-blue-200"
+          />
           <div className="mb-2 inline-flex items-center gap-1 rounded-full bg-pink-100/90 px-3 py-0.5 text-[11px] font-semibold text-pink-700">
             <Sparkles className="h-3 w-3" />
             MY EMS • Offline First

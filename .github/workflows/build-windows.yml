@@ -2,12 +2,13 @@ name: Build Windows EXE
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, master ]
     tags: [ 'v*' ]
   workflow_dispatch:
 
 jobs:
   build-windows:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
     runs-on: windows-latest
     permissions:
       contents: write
@@ -15,30 +16,38 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Set Automatic Version & Release Tag
+      - name: Auto-Increment Version & Sync App Files
         id: version
         shell: pwsh
         run: |
           if ("${{ github.ref_type }}" -eq "tag") {
             $tag = "${{ github.ref_name }}"
             $ver = $tag.TrimStart('v')
+            $ver = (node scripts/sync-version.mjs "$ver").Trim()
           } else {
-            $ver = "1.0.${{ github.run_number }}"
+            $latestTag = (git tag -l "v*" --sort=-v:refname | Select-Object -First 1)
+            $ver = (node scripts/sync-version.mjs --ci-run "${{ github.run_number }}" "$latestTag").Trim()
             $tag = "v$ver"
           }
-          npm version $ver --no-git-tag-version --allow-same-version
           "version=$ver" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
           "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
-          Write-Host "Building version: $ver (tag: $tag)"
+          Write-Host "Building auto-incremented version: $ver (tag: $tag)"
 
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+
+      - name: Typecheck & Unit Tests
+        run: |
+          npm run typecheck
+          npm test
 
       - name: Build renderer and Electron main
         run: npm run build
@@ -51,7 +60,24 @@ jobs:
         with:
           tag_name: ${{ steps.version.outputs.tag }}
           name: MY EMS ${{ steps.version.outputs.tag }} Windows Installer
-          body: "Automated Windows x64 Installer release (${{ steps.version.outputs.tag }}) with 100% Pink & White Liquid Glass UI."
+          body: "Automated Windows x64 Installer release (${{ steps.version.outputs.tag }}) with synced app version, Zebra CR80 PVC ID Card & A4 Marksheet system."
           files: release/*.exe
           make_latest: true
           generate_release_notes: true
+
+      - name: Sync Incremented Version Back to Branch
+        if: github.ref_type == 'branch'
+        shell: pwsh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json public/my-ems-app.js src/main/services/update-service.ts
+          $diff = git diff --cached --name-only
+          if ($diff) {
+            git commit -m "chore: bump version to ${{ steps.version.outputs.tag }} [skip ci]"
+            git push origin "HEAD:${{ github.ref_name }}"
+            if ($LASTEXITCODE -ne 0) {
+              Write-Host "Skipped version commit push (branch may be protected); release ${{ steps.version.outputs.tag }} was published cleanly."
+              exit 0
+            }
+          }

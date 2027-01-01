@@ -5,13 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: file:; font-src 'self' data:; connect-src 'self' https:;"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: file:; font-src 'self' data:; connect-src 'self' http: https:; worker-src 'self' blob:;"
     />
-    <title>MY EMS — Complete School &amp; Madrasa System</title>
+    <meta name="theme-color" content="#0a2a6b" />
+    <meta name="description" content="Complete Offline-First Nepal School &amp; Madrasa Management System." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="MY EMS" />
+    <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+    <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <title>MY EMS — School Management System</title>
     <script type="module" src="/src/renderer/main.tsx"></script>
   </head>
   <body class="antialiased m-0 p-0">
     <div id="app" class="min-h-screen w-full"></div>
     <script defer src="./my-ems-app.js"></script>
+    <script defer src="./my-ems-modules.js"></script>
+    <script defer src="./my-ems-offline.js"></script>
+    <script defer src="./my-ems-demo.js"></script>
+    <script defer src="./my-ems-barcode.js"></script>
+    <script defer src="./my-ems-idcard.js"></script>
   </body>
 </html>

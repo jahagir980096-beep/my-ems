@@ -8,7 +8,6 @@ import {
   FileSearch,
   Database,
   LogOut,
-  GraduationCap,
   ChevronLeft,
   ChevronRight,
   Menu,
@@ -197,9 +196,11 @@ export const App: React.FC = () => {
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between border-b border-pink-200/70 px-4 py-4">
         <div className="flex min-w-0 items-center gap-3">
-          <div className="pink-btn flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl">
-            <GraduationCap className="h-5 w-5" />
-          </div>
+          <img
+            src="./my-ems-logo.png"
+            alt="MY EMS"
+            className="h-10 w-10 shrink-0 rounded-full bg-white object-contain p-0.5 shadow border border-blue-200"
+          />
           <div className="min-w-0">
             <div className="truncate text-sm font-extrabold text-pink-950">
               {t('shortName')}

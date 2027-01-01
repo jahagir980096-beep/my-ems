@@ -1,6 +1,6 @@
 {
   "name": "my-ems",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "MY EDUCATION MANAGEMENT SYSTEM (MY EMS) - Offline-First School & Madrasa Management System",
   "author": "Jahagir (+977 9800961009)",
   "private": true,
@@ -17,6 +17,8 @@
     "test:watch": "vitest",
     "db:generate": "drizzle-kit generate",
     "electron:start": "electron .",
+    "lan:server": "node server/lan-server.mjs",
+    "version:bump": "node scripts/sync-version.mjs --bump",
     "preview": "vite preview --host 0.0.0.0 --port 3000"
   },
   "build": {
@@ -28,9 +30,12 @@
     "files": [
       "dist/**/*",
       "dist-electron/**/*",
+      "build/icon.png",
+      "build/icon.ico",
       "package.json"
     ],
     "win": {
+      "icon": "build/icon.ico",
       "target": [
         {
           "target": "nsis",
@@ -39,6 +44,12 @@
           ]
         }
       ]
+    },
+    "mac": {
+      "icon": "build/icon.png"
+    },
+    "linux": {
+      "icon": "build/icon.png"
     },
     "nsis": {
       "oneClick": false,
@@ -50,6 +61,7 @@
   "dependencies": {
     "better-sqlite3": "^11.8.1",
     "drizzle-orm": "^0.39.3",
+    "jspdf": "^4.2.1",
     "lucide-react": "^0.475.0",
     "qrcode": "^1.5.4",
     "react": "^18.3.1",
@@ -71,6 +83,7 @@
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.3",
     "vite": "^6.1.0",
+    "vite-plugin-pwa": "^2.0.0",
     "vitest": "^3.0.6"
   }
 }

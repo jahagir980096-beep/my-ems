@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Building2, GraduationCap, ShieldCheck, Calendar, CheckCircle2 } from 'lucide-react';
+import { Building2, ShieldCheck, Calendar, CheckCircle2 } from 'lucide-react';
 import { NEPAL_PROVINCES, type InstitutionType, type Language } from '@shared/types';
 import { adToBs, getTodayAd } from '@shared/date-utils';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -96,9 +96,11 @@ export const SetupWizard: React.FC<Props> = ({ lang, onChangeLang, t, onComplete
       <div className="mx-auto max-w-3xl">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl pink-btn text-white shadow">
-              <GraduationCap className="h-6 w-6" />
-            </div>
+            <img
+              src="./my-ems-logo.png"
+              alt="MY EMS"
+              className="h-12 w-12 rounded-full bg-white object-contain p-0.5 shadow border border-blue-200"
+            />
             <div>
               <h1 className="text-xl font-bold text-pink-950">{t('wizardTitle')}</h1>
               <p className="text-sm text-pink-800/85">{t('wizardSubtitle')}</p>
